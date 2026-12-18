@@ -1,0 +1,10 @@
+{
+  "method": "CMAES",
+  "options": {
+    "maxfevals": 100,
+    "ftol": 1e-6,
+    "maxiter": 10000000,
+    "multi_threading": true
+  },
+  "package": "CMAEvolutionStrategy"
+}

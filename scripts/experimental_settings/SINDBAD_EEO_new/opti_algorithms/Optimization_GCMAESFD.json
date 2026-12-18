@@ -1,0 +1,12 @@
+{
+  "method": "GCMAESFD",
+  "options": {
+    "maxfevals": 200,
+    "ftol": 1e-8,
+    "popsize": 10,
+    "maxiter": 1000,
+    "multi_threading": true,
+    "seed": 42
+  },
+  "package": "Optimization"
+}

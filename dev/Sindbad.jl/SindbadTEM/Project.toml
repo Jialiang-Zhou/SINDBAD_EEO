@@ -1,0 +1,58 @@
+name = "SindbadTEM"
+uuid = "6686e6de-2010-4bf8-9178-b2bcc470766e"
+license = "EUPL-1.2"
+authors = ["SINDBAD Contributors <sindbad@bgc-jena.mpg.de>"]
+description = "Core terrestrial ecosystem model types and utilities for the SINDBAD framework"
+readme = "README.md"
+repository = "https://github.com/LandEcosystems/Sindbad.jl.git"
+version = "0.1.5"
+
+[deps]
+Accessors = "7d9f7c33-5ae7-4f3b-8dc6-eff91059b697"
+CodeTracking = "da1fd8a2-8d9e-5ec2-8556-3022fb5608a2"
+Crayons = "a8cc5b0e-0ffa-5ad4-8c14-923d3ee1735f"
+DataStructures = "864edb3b-99cc-5e75-8d2d-829cb0a9cfe8"
+FieldMetadata = "bf96fef3-21d2-5d20-8afa-0e7d4c32a885"
+Flatten = "4c728ea3-d9ee-5c9a-9642-b6f7d7dc04fa"
+InteractiveUtils = "b77e0a4c-d291-57a0-90e8-8db25a27a240"
+NonlinearSolve = "8913a72c-1f9b-4ce2-8d82-65094dcecaec"
+OmniTools = "202e6067-a2be-48c9-bc21-3d3d20912f89"
+Parameters = "d96e819e-fc66-5662-9728-84c9c7592b0a"
+Pkg = "44cfe95a-1eb2-52ea-b672-e2afdf69b78f"
+QuadGK = "1fd47b50-473d-5c70-9696-f719f8f3bcdc"
+Reexport = "189a3867-3050-52da-a836-e630ba90ab69"
+Roots = "f2b01f46-fcfa-551c-844a-d8ac1e96c665"
+StaticArrays = "90137ffa-7385-5640-81b9-e52037218182"
+StaticArraysCore = "1e83bf80-4336-4d27-bf5d-d5a4f845583c"
+StatsBase = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
+
+[weakdeps]
+Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[extensions]
+# Both listed as triggers (not just Test) so the extension's own dependency sandbox includes
+# Dates -- an extension can only reliably `using` a package that's one of its *own* triggers when
+# loaded as a nested dependency (not when SindbadTEM itself is the active project, which is more
+# lenient). Dates is already a transitive dependency of SindbadTEM itself (via Accessors), so it's
+# always loaded by the time `using SindbadTEM` runs -- this doesn't change the practical
+# `using SindbadTEM, Test` trigger for end users.
+SindbadTEMTestExt = ["Test", "Dates"]
+
+[compat]
+Accessors = "0.1.43"
+CodeTracking = "3.0.0"
+Crayons = "4.1.1"
+DataStructures = "0.18, 0.19"
+FieldMetadata = "0.3"
+Flatten = "0.4"
+NonlinearSolve = "4"
+OmniTools = "0.1.1"
+Parameters = "0.12"
+QuadGK = "2.8.2"
+Reexport = "1.2.2"
+Roots = "2"
+StaticArrays = "1"
+StaticArraysCore = "1"
+StatsBase = "0.34.9"
+julia = "1.10, 1.11, 1.12"

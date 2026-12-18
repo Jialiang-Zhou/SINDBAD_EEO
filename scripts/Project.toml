@@ -1,0 +1,13 @@
+[deps]
+CMAEvolutionStrategy = "8d3b24bd-414e-49e0-94fb-163cc3a3e411"
+Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
+ErrorMetrics = "c324fbf6-076a-4da5-8ad2-21081a6b285c"
+FiniteDiff = "6a86dc24-6348-571c-b903-95158fe2bd41"
+GlobalSensitivity = "af5da776-676b-467e-8baf-acd8249e4f0f"
+OmniTools = "202e6067-a2be-48c9-bc21-3d3d20912f89"
+Optimization = "7f7a1694-90dd-40f0-9382-eb1efda571ba"
+OptimizationGCMAES = "6f0a0517-dbc2-4a7a-8a20-99ae7f27e911"
+QuasiMonteCarlo = "8a4e6c94-4038-4cdc-81c3-7e6ffdb2a71b"
+Sindbad = "36c3e672-7dee-4606-99b5-7e5d8d85a313"
+SindbadTEM = "6686e6de-2010-4bf8-9178-b2bcc470766e"
+TimeSamplers = "a27efc82-29b7-4223-84cd-12fc64c7a5bb"

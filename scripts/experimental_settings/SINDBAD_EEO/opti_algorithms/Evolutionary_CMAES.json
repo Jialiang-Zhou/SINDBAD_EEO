@@ -1,0 +1,13 @@
+{
+  "method": "CMAES",
+  "options": {
+    "maxfevals": 4,
+    "ftol": 1e-8,
+    "popsize": 2,
+    "maxiter": 1000,
+    "multi_threading": true,
+    "seed": 42,
+    "aaa": 2
+  },
+  "package": "Evolutionary"
+}

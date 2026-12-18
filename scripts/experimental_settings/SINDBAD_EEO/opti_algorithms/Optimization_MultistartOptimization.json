@@ -1,0 +1,15 @@
+{
+  "method": "MultistartOptimization",
+  "options": {
+    "iterations": 500,
+    "show_trace": true,
+    "show_every": 1,
+    "tol": 1e-6,
+    "max_linesearch": 20,
+    "linesearch": "Wolfe",
+    "sigma": 0.1,
+    "alpha": 0.01,
+    "beta": 0.9
+  },
+  "package": "Optimization"
+}

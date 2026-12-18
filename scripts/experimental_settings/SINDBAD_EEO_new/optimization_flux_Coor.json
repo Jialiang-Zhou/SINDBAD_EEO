@@ -1,0 +1,354 @@
+{
+  "algorithm_optimization": "opti_algorithms/CMAEvolutionStrategy_CMAES.json",
+  "algorithm_sensitivity_analysis": null,
+  "model_parameter_default": {
+    "distribution": ["normal", [0.0, 1.0]],
+    "is_ml": false
+  },
+  "model_parameters_to_optimize": {
+    "autoRespiration,RMN": null,
+    "autoRespirationAirT,Q10": null,
+    "cCycleBase,k_c_root_scalar": null,
+    "cCycleBase,k_c_wood_scalar": null,
+    "cCycleBase,k_c_leaf_scalar": null,
+    "cCycleBase,c_remain_scalar": null,
+    "cCycleBase,α_k_cVeg": null,
+    "cCycleBase,α_k_cLit": null,
+    "cCycleBase,α_k_cSoil": null,
+    "cCycleBase,ηH": null,
+    "cCycleBase,ηA": null,
+    "cFlowStress,f_τ": null,
+    "cFlowLitterfall,k_shedding": null,
+    "cFlowReserves,slope_leaf_root_to_reserve": null,
+    "cFlowReserves,slope_reserve_to_leaf_root": null,
+    "cTauSoilT,Q10": null,
+    "cTauSoilW,opt_soilW": null,
+    "evaporation, α": null,
+    "evaporation, k_evaporation": null,
+    "LAI, SLA": null,
+    "fAPAR,k_extinction": null,
+    "interception, isp": null,
+    "gppAirT,opt_airT": null,
+    "gppAirT,opt_airT_A": null,
+    "gppAirT,opt_airT_B": null,
+    "gppDiffRadiation,μ": null,
+    "gppDirRadiation,γ": null,
+    "gppVPD,c_κ": null,
+    "gppVPD,κ": null,
+    "gppPotential,εmax": null,
+    "gppSoilW,q": null,
+    "gppSoilW,θstar": null,
+    "rootMaximumDepth,constant_frac_max_root_depth": null,
+    "rootWaterEfficiency,k_efficiency_cVegRoot": null,
+    "WUE,WUE_one_hpa": null,
+    "WUE,κ": null
+  },
+  "multi_constraint_method": "metric_sum",
+  "subset_model_output": true,
+  "optimization_parameter_scaling": "scale_default",
+  "optimization_cost_method": "cost_model_obs",
+  "optimization_cost_threaded": false,
+  "observational_constraints": [
+    "evapotranspiration",
+    "nee",
+    "Coordination"
+  ],
+  "observations": {
+    "default_cost": {
+      "aggr_func": "nanmean",
+      "aggr_obs": false,
+      "aggr_order": "time_space",
+      "cost_metric": "NNSE_inv",
+      "cost_weight": 1.0,
+      "min_data_points": 1,
+      "spatial_data_aggr": "concat_data",
+      "spatial_cost_aggr": "metric_spatial",
+      "spatial_weight": false,
+      "temporal_data_aggr": "day"
+    },
+    "default_observation": {
+      "additive_unit_conversion": false,
+      "bounds": null,
+      "data_path": "../data/data_jzhou/CH-Fru.1979.2017.daily.nc",
+      "is_categorical": false,
+      "standard_name": null,
+      "sindbad_unit": null,
+      "source_product": "",
+      "source_to_sindbad_unit": 1.0,
+      "source_unit": null,
+      "source_variable": null,
+      "space_time_type": "spatiotemporal"
+    },
+    "use_quality_flag": true,
+    "use_spatial_weight": false,
+    "use_uncertainty": false,
+    "variables": {
+      "agb": {
+        "cost_options": {
+          "cost_metric": "NAME1R"
+        },
+        "data": {
+          "bounds": [0.0, 100000.0],
+          "standard_name": "Above-ground biomass",
+          "sindbad_unit": "gC m-2",
+          "source_unit": "gC m-2",
+          "source_variable": "agb_insitu"
+        },
+        "model_full_var": "states.aboveground_biomass"
+      },
+      "evapotranspiration": {
+        "cost_options": {
+          "cost_metric": "NNSE_inv"
+        },
+        "data": {
+          "bounds": [0.0, 100.0],
+          "is_categorical": false,
+          "standard_name": "Evapotranspiration",
+          "sindbad_unit": "mm day-1",
+          "source_to_sindbad_unit": 0.4081632653,
+          "source_unit": "MJ m-2 d-1",
+          "source_variable": "LE"
+        },
+        "model_full_var": "fluxes.evapotranspiration",
+        "qflag": {
+          "bounds": [0.85, 1.0],
+          "data_path": null,
+          "source_variable": "LE_QC_merged"
+        },
+        "unc": {
+          "bounds": [0.0, 100.0],
+          "data_path": null,
+          "source_to_sindbad_unit": 0.4081632653,
+          "source_variable": "LE_RANDUNC"
+        }
+      },
+      "gpp": {
+        "cost_options": {
+          "cost_metric": "NNSE_inv"
+        },
+        "data": {
+          "bounds": [0.0, 100.0],
+          "standard_name": "Gross Primary Productivity",
+          "sindbad_unit": "gC m-2 day-1",
+          "source_unit": "gC m-2 day-1",
+          "source_variable": "GPP_NT"
+        },
+        "model_full_var": "fluxes.gpp",
+        "qflag": {
+          "bounds": [0.85, 1.0],
+          "data_path": null,
+          "source_variable": "GPP_QC_NT_merged"
+        }
+      },
+      "gpp_iav": {
+        "cost_options": {
+          "cost_metric": "NNSE_inv",
+          "temporal_data_aggr": "day_IAV",
+          "aggr_obs": true
+        },
+        "data": {
+          "bounds": [0.0, 100.0],
+          "standard_name": "Gross Primary Productivity",
+          "sindbad_unit": "gC m-2 day-1",
+          "source_unit": "gC m-2 day-1",
+          "source_variable": "GPP_NT"
+        },
+        "model_full_var": "fluxes.gpp",
+        "qflag": {
+          "bounds": [0.85, 1.0],
+          "data_path": null,
+          "source_variable": "GPP_QC_NT_merged"
+        },
+        "unc": {
+          "bounds": [0.0, 400.0],
+          "data_path": null,
+          "source_variable": "NEE_RANDUNC"
+        }
+      },
+      "ndvi": {
+        "cost_options": {
+          "cost_metric": "NNSE_inv",
+          "temporal_data_aggr": "day_anomaly",
+          "aggr_obs": true
+        },
+        "data": {
+          "bounds": [0.0, 1.0],
+          "standard_name": "NDVI_MCD43A",
+          "sindbad_unit": "adimensional",
+          "source_unit": "adimensional",
+          "source_variable": "NDVI_MCD43A"
+        },
+        "model_full_var": "states.fAPAR",
+        "qflag": {
+          "bounds": [0.85, 1.0],
+          "data_path": null,
+          "source_variable": "NDVI_QC_MCD43A"
+        }
+      },
+      "nee": {
+        "cost_options": {
+          "cost_metric": "NNSE_inv"
+        },
+        "data": {
+          "bounds": [-100.0, 100.0],
+          "standard_name": "Net Ecosystem Exchange",
+          "sindbad_unit": "gC m-2 day-1",
+          "source_unit": "gC m-2 day-1",
+          "source_variable": "NEE"
+        },
+        "model_full_var": "fluxes.nee",
+        "qflag": {
+          "bounds": [0.85, 1.0],
+          "data_path": null,
+          "source_variable": "NEE_QC_merged"
+        },
+        "unc": {
+          "bounds": [0.0, 400.0],
+          "data_path": null,
+          "source_variable": "NEE_RANDUNC"
+        }
+      },
+      "reco": {
+        "cost_options": {
+          "cost_metric": "NNSE_inv"
+        },
+        "data": {
+          "bounds": [0.0, 100.0],
+          "standard_name": "Ecosystem Respiration",
+          "sindbad_unit": "gC m-2 day-1",
+          "source_unit": "gC m-2 day-1",
+          "source_variable": "RECO_NT"
+        },
+        "model_full_var": "fluxes.eco_respiration",
+        "qflag": {
+          "bounds": [0.85, 1.0],
+          "data_path": null,
+          "source_variable": "RECO_QC_NT_merged"
+        }
+      },
+      "transpiration": {
+        "cost_options": {
+          "cost_metric": "NNSE_inv"
+        },
+        "data": {
+          "bounds": [0.0, 100.0],
+          "standard_name": "transpiration",
+          "sindbad_unit": "mm day-1",
+          "source_unit": "mm day-1",
+          "source_variable": "T_NT_TEA"
+        },
+        "model_full_var": "fluxes.transpiration"
+      },
+      "MaxProfit": {
+        "cost_options": {
+          "cost_metric": "MaxCum",
+          "cost_weight": 0.2,
+          "time_scale": 15
+        },
+        "data": {
+          "bounds": [-100.0, 100.0],
+          "standard_name": "net primary productivity",
+          "sindbad_unit": "gC m-2 day-1",
+          "source_unit": "gC m-2 day-1",
+          "source_variable": "GPP_NT"
+        },
+        "model_full_var": "fluxes.npp"
+      },
+      "Coordination": {
+        "cost_options": {
+          "cost_metric": "MinAbsCum",
+          "cost_weight": 0.2,
+          "time_scale": 15
+        },
+        "data": {
+          "bounds": [-1000.0, 1000.0],
+          "standard_name": "delta between GPP demand and supply",
+          "sindbad_unit": "gC m-2 day-1",
+          "source_unit": "gC m-2 day-1",
+          "source_variable": "GPP_NT"
+        },
+        "model_full_var": "fluxes.delta_gpp"
+      },
+      "LAI_GIMMS": {
+        "cost_options": {
+          "cost_metric": "NNSE_inv"
+        },
+        "data": {
+          "bounds": [-100.0, 100.0],
+          "standard_name": "leave area index",
+          "sindbad_unit": "m2 m-2",
+          "source_unit": "m2 m-2",
+          "source_variable": "LAI_GIMMS"
+        },
+        "model_full_var": "states.LAI"
+      },
+      "LAI_MODIS": {
+        "cost_options": {
+          "cost_metric": "NNSE_inv"
+        },
+        "data": {
+          "bounds": [0.0, 100.0],
+          "standard_name": "leave area index",
+          "sindbad_unit": "m2 m-2",
+          "source_unit": "m2 m-2",
+          "source_variable": "LAI_MODIS"
+        },
+        "model_full_var": "states.LAI"
+      },
+      "LAI_MODIS_iav": {
+        "cost_options": {
+          "cost_metric": "NNSE_inv",
+          "temporal_data_aggr": "day_IAV",
+          "aggr_obs": true
+        },
+        "data": {
+          "bounds": [0.0, 100.0],
+          "standard_name": "leave area index",
+          "sindbad_unit": "m2 m-2",
+          "source_unit": "m2 m-2",
+          "source_variable": "LAI_MODIS"
+        },
+        "model_full_var": "states.LAI"
+      },
+      "AGB_ESACCI": {
+        "cost_options": {
+          "cost_metric": "NMAE1R"
+        },
+        "data": {
+          "bounds": [0.0, 100000.0],
+          "standard_name": "Above-ground biomass",
+          "sindbad_unit": "gC m-2",
+          "source_unit": "gC m-2",
+          "source_variable": "AGB_ESACCI"
+        },
+        "model_full_var": "states.aboveground_biomass"
+      },
+      "LAI_MCD15A3H": {
+        "cost_options": {
+          "cost_metric": "NNSE_inv"
+        },
+        "data": {
+          "bounds": [0.0, 100.0],
+          "standard_name": "leave area index",
+          "sindbad_unit": "m2 m-2",
+          "source_unit": "m2 m-2",
+          "source_variable": "LAI_MODIS_MCD15A3H"
+        },
+        "model_full_var": "states.LAI"
+      },
+      "fAPAR_MCD15A3H": {
+        "cost_options": {
+          "cost_metric": "NNSE_inv"
+        },
+        "data": {
+          "bounds": [0.0, 100.0],
+          "standard_name": "fraction of absorbed photosynthetically active radiation",
+          "sindbad_unit": "adimensional",
+          "source_unit": "adimensional",
+          "source_variable": "fAPAR_MODIS_MCD15A3H"
+        },
+        "model_full_var": "states.fAPAR"
+      }
+    }
+  }
+}
